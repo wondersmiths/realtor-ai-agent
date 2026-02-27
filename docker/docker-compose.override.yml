@@ -1,0 +1,112 @@
+# =============================================================================
+# docker-compose.override.yml
+#
+# Extends the base docker-compose (if present) with realtor-specific services.
+# Usage:
+#   cp .env.example .env          # then fill in real values
+#   docker compose -f docker/docker-compose.override.yml up --build
+# =============================================================================
+
+version: "3.9"
+
+services:
+  # --------------------------------------------------------------------------
+  # gateway - Python FastAPI backend (realtor API + BusinessBot core)
+  # --------------------------------------------------------------------------
+  gateway:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.realtor
+      target: backend
+    container_name: realtor-gateway
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-18080}:18080"
+    env_file:
+      - ../.env
+    environment:
+      - WEB_HOST=0.0.0.0
+      - WEB_PORT=18080
+      - DATA_STORE_PATH=/app/realtor/data/store
+      - PYTHONPATH=/app
+    volumes:
+      # Persist the JSON data store across container restarts
+      - realtor-data:/app/realtor/data/store
+      # Mount config for hot-reload during development (remove in production)
+      - ../config.json:/app/config.json:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:18080/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - realtor-net
+    command: >
+      python -m uvicorn realtor.api:app
+      --host 0.0.0.0
+      --port 18080
+      --log-level info
+
+  # --------------------------------------------------------------------------
+  # frontend - Node.js dashboard
+  # --------------------------------------------------------------------------
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.realtor
+      target: frontend
+    container_name: realtor-frontend
+    restart: unless-stopped
+    ports:
+      - "${DASHBOARD_PORT:-3000}:3000"
+    env_file:
+      - ../.env
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=http://gateway:18080
+      - PORT=3000
+    depends_on:
+      gateway:
+        condition: service_healthy
+    networks:
+      - realtor-net
+    command: npm start
+
+  # --------------------------------------------------------------------------
+  # combined - All-in-one container (alternative to running gateway + frontend)
+  # Uncomment this and comment out gateway/frontend to use the single image.
+  # --------------------------------------------------------------------------
+  # combined:
+  #   build:
+  #     context: ..
+  #     dockerfile: docker/Dockerfile.realtor
+  #     target: runtime
+  #   container_name: realtor-combined
+  #   restart: unless-stopped
+  #   ports:
+  #     - "${WEB_PORT:-18080}:18080"
+  #     - "${DASHBOARD_PORT:-3000}:3000"
+  #   env_file:
+  #     - ../.env
+  #   environment:
+  #     - WEB_HOST=0.0.0.0
+  #     - WEB_PORT=18080
+  #     - DASHBOARD_PORT=3000
+  #     - DATA_STORE_PATH=/app/realtor/data/store
+  #     - PYTHONPATH=/app
+  #   volumes:
+  #     - realtor-data:/app/realtor/data/store
+  #     - ../config.json:/app/config.json:ro
+  #   networks:
+  #     - realtor-net
+
+# Named volumes for data persistence
+volumes:
+  realtor-data:
+    driver: local
+
+# Isolated network for inter-service communication
+networks:
+  realtor-net:
+    driver: bridge

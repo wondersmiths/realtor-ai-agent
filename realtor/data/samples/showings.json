@@ -1,0 +1,54 @@
+[
+  {
+    "id": "show_001",
+    "lead_id": "lead_001",
+    "property_id": "prop_002",
+    "agent_id": "agent_001",
+    "scheduled_at": "2026-02-26T14:00:00Z",
+    "duration_minutes": 30,
+    "status": "scheduled",
+    "reminder_sent": false,
+    "notes": "First showing for Sarah. She's especially interested in the updated kitchen.",
+    "feedback": null,
+    "created_at": "2026-02-22T10:00:00Z"
+  },
+  {
+    "id": "show_002",
+    "lead_id": "lead_006",
+    "property_id": "prop_004",
+    "agent_id": "agent_002",
+    "scheduled_at": "2026-02-27T11:00:00Z",
+    "duration_minutes": 45,
+    "status": "scheduled",
+    "reminder_sent": false,
+    "notes": "Robert wants to see the lake view and wine cellar. Third property viewing.",
+    "feedback": null,
+    "created_at": "2026-02-23T16:00:00Z"
+  },
+  {
+    "id": "show_003",
+    "lead_id": "lead_002",
+    "property_id": "prop_007",
+    "agent_id": "agent_002",
+    "scheduled_at": "2026-02-25T15:00:00Z",
+    "duration_minutes": 30,
+    "status": "completed",
+    "reminder_sent": true,
+    "notes": "Michael liked the home office space.",
+    "feedback": "Liked the layout but wants a larger yard. Interested in seeing Lakewood properties.",
+    "created_at": "2026-02-20T09:00:00Z"
+  },
+  {
+    "id": "show_004",
+    "lead_id": "lead_003",
+    "property_id": "prop_005",
+    "agent_id": "agent_001",
+    "scheduled_at": "2026-02-28T10:00:00Z",
+    "duration_minutes": 30,
+    "status": "scheduled",
+    "reminder_sent": false,
+    "notes": "Emily wants to see the river view unit. Concerned about HOA fees.",
+    "feedback": null,
+    "created_at": "2026-02-24T11:00:00Z"
+  }
+]

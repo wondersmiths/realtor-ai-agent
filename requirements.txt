@@ -1,0 +1,27 @@
+# =============================================================================
+# requirements.txt - Python dependencies for the Real Estate AI Agent
+#
+# Install:  pip install -r requirements.txt
+# =============================================================================
+
+# --- LLM Providers -----------------------------------------------------------
+litellm>=1.40.0            # Unified LLM gateway (supports OpenAI, Anthropic, etc.)
+anthropic>=0.34.0          # Anthropic Claude SDK (direct access)
+
+# --- Web Framework & Networking -----------------------------------------------
+fastapi>=0.111.0           # Async REST API framework
+uvicorn[standard]>=0.30.0  # ASGI server with uvloop + httptools
+websockets>=12.0           # WebSocket support for real-time dashboard
+httpx>=0.27.0              # Async HTTP client for outbound API calls
+
+# --- Data & Validation -------------------------------------------------------
+pydantic>=2.7.0            # Data models and request/response validation
+
+# --- Messaging Channels -------------------------------------------------------
+twilio>=9.0.0              # Twilio SDK for SMS/WhatsApp outbound messaging
+
+# --- Configuration & Environment ----------------------------------------------
+python-dotenv>=1.0.0       # Load .env files into os.environ
+
+# --- Logging ------------------------------------------------------------------
+loguru>=0.7.0              # Structured logging with colour + rotation

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "fu_001",
+    "lead_id": "lead_001",
+    "agent_id": "agent_001",
+    "channel": "email",
+    "message_content": "Hi Sarah! I found a few properties that match your criteria in the Downtown and Midtown areas. Would you like to schedule viewings this week?",
+    "sent_at": "2026-02-20T10:30:00Z",
+    "status": "delivered",
+    "response_received": true,
+    "follow_up_type": "property_match",
+    "template_used": "property_match"
+  },
+  {
+    "id": "fu_002",
+    "lead_id": "lead_002",
+    "agent_id": "agent_002",
+    "channel": "whatsapp",
+    "message_content": "Hi Michael, welcome to Springfield! I've put together a list of homes with dedicated home office spaces in North Hills and Lakewood. When would be a good time to chat?",
+    "sent_at": "2026-02-22T15:00:00Z",
+    "status": "delivered",
+    "response_received": true,
+    "follow_up_type": "initial_contact",
+    "template_used": "initial_contact"
+  },
+  {
+    "id": "fu_003",
+    "lead_id": "lead_005",
+    "agent_id": "agent_003",
+    "channel": "email",
+    "message_content": "Hi Jessica, I wanted to check in and see if you're still interested in townhomes in the West End area. We have some exciting new listings!",
+    "sent_at": "2026-02-01T09:00:00Z",
+    "status": "delivered",
+    "response_received": false,
+    "follow_up_type": "re_engagement",
+    "template_used": "re_engagement"
+  },
+  {
+    "id": "fu_004",
+    "lead_id": "lead_001",
+    "agent_id": "agent_001",
+    "channel": "email",
+    "message_content": "Test follow-up message",
+    "sent_at": "2026-02-26T07:41:09.320240+00:00",
+    "status": "sent",
+    "response_received": false,
+    "follow_up_type": "custom",
+    "template_used": "custom"
+  },
+  {
+    "id": "fu_005",
+    "lead_id": "lead_002",
+    "agent_id": "system",
+    "channel": "whatsapp",
+    "message_content": "Hi Michael! New luxury homes listed in Lakewood. Want a tour this weekend?",
+    "sent_at": "2026-02-26T07:48:06.971756+00:00",
+    "status": "sent",
+    "response_received": false,
+    "follow_up_type": "custom",
+    "template_used": "custom"
+  },
+  {
+    "id": "fu_006",
+    "lead_id": "lead_003",
+    "agent_id": "system",
+    "channel": "sms",
+    "message_content": "Test message",
+    "sent_at": "2026-02-26T07:54:45.309864+00:00",
+    "status": "sent",
+    "response_received": false,
+    "follow_up_type": "custom",
+    "template_used": "custom"
+  },
+  {
+    "id": "fu_007",
+    "lead_id": "lead_001",
+    "agent_id": "agent_001",
+    "channel": "email",
+    "message_content": "Hi Sarah, I wanted to follow up on the properties we discussed. I found a beautiful 4-bedroom home in Downtown that matches your criteria perfectly. Would you like to schedule a showing this week?",
+    "sent_at": "2026-02-27T01:23:20.200747+00:00",
+    "status": "sent",
+    "response_received": false,
+    "follow_up_type": "custom",
+    "template_used": "custom"
+  },
+  {
+    "id": "fu_008",
+    "lead_id": "lead_002",
+    "agent_id": "agent_002",
+    "channel": "sms",
+    "message_content": "Hi Michael, the waterfront property on Lake Drive is now available. Let me know if interested!",
+    "sent_at": "2026-02-27T01:25:27.570989+00:00",
+    "status": "sent",
+    "response_received": false,
+    "follow_up_type": "custom",
+    "template_used": "custom"
+  },
+  {
+    "id": "fu_009",
+    "lead_id": "lead_004",
+    "agent_id": "agent_003",
+    "channel": "email",
+    "message_content": "WebSocket test message",
+    "sent_at": "2026-02-27T01:29:48.248347+00:00",
+    "status": "sent",
+    "response_received": false,
+    "follow_up_type": "custom",
+    "template_used": "custom"
+  }
+]

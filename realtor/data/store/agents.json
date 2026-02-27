@@ -1,0 +1,68 @@
+[
+  {
+    "id": "agent_001",
+    "name": "Lisa Martinez",
+    "email": "lisa.martinez@realty.com",
+    "phone": "+15552001001",
+    "license_number": "RE-2024-001",
+    "specializations": ["residential", "first-time-buyers", "condos"],
+    "service_areas": ["Downtown", "Midtown", "East Side", "West End"],
+    "active_listings": 4,
+    "leads_assigned": 3,
+    "closing_rate": 0.32,
+    "availability": {
+      "monday": [{"start": "09:00", "end": "17:00"}],
+      "tuesday": [{"start": "09:00", "end": "17:00"}],
+      "wednesday": [{"start": "09:00", "end": "17:00"}],
+      "thursday": [{"start": "09:00", "end": "17:00"}],
+      "friday": [{"start": "09:00", "end": "15:00"}],
+      "saturday": [{"start": "10:00", "end": "14:00"}],
+      "sunday": []
+    },
+    "created_at": "2025-01-15T08:00:00Z"
+  },
+  {
+    "id": "agent_002",
+    "name": "James Park",
+    "email": "james.park@realty.com",
+    "phone": "+15552002002",
+    "license_number": "RE-2024-002",
+    "specializations": ["luxury", "investment", "relocation"],
+    "service_areas": ["North Hills", "Lakewood", "Downtown"],
+    "active_listings": 3,
+    "leads_assigned": 2,
+    "closing_rate": 0.41,
+    "availability": {
+      "monday": [{"start": "10:00", "end": "18:00"}],
+      "tuesday": [{"start": "10:00", "end": "18:00"}],
+      "wednesday": [{"start": "10:00", "end": "18:00"}],
+      "thursday": [{"start": "10:00", "end": "18:00"}],
+      "friday": [{"start": "10:00", "end": "18:00"}],
+      "saturday": [{"start": "09:00", "end": "16:00"}],
+      "sunday": [{"start": "12:00", "end": "16:00"}]
+    },
+    "created_at": "2025-03-01T08:00:00Z"
+  },
+  {
+    "id": "agent_003",
+    "name": "Maria Santos",
+    "email": "maria.santos@realty.com",
+    "phone": "+15552003003",
+    "license_number": "RE-2024-003",
+    "specializations": ["condos", "townhouses", "young-professionals"],
+    "service_areas": ["Riverside", "East Side", "Suburbs", "Midtown"],
+    "active_listings": 3,
+    "leads_assigned": 2,
+    "closing_rate": 0.28,
+    "availability": {
+      "monday": [{"start": "08:00", "end": "16:00"}],
+      "tuesday": [{"start": "08:00", "end": "16:00"}],
+      "wednesday": [{"start": "08:00", "end": "12:00"}],
+      "thursday": [{"start": "08:00", "end": "16:00"}],
+      "friday": [{"start": "08:00", "end": "16:00"}],
+      "saturday": [{"start": "10:00", "end": "15:00"}],
+      "sunday": []
+    },
+    "created_at": "2025-06-10T08:00:00Z"
+  }
+]

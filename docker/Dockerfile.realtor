@@ -1,0 +1,116 @@
+# =============================================================================
+# Dockerfile.realtor - Multi-stage build for Real Estate AI Agent
+#
+# Stage 1 (backend): Python 3.11 FastAPI server + BusinessBot core + realtor tools
+# Stage 2 (frontend): Node 20 dashboard build
+# Stage 3 (combined): Runs both services via a lightweight entrypoint script
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# Stage 1: Python backend
+# ---------------------------------------------------------------------------
+FROM python:3.11-slim AS backend
+
+LABEL maintainer="Realtor AI Agent Team"
+LABEL stage="backend"
+
+# Prevent Python from writing .pyc files and enable unbuffered stdout/stderr
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+# Install OS-level dependencies needed by some Python packages
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends gcc libffi-dev && \
+    rm -rf /var/lib/apt/lists/*
+
+# Copy requirements first for better layer caching
+COPY requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r /app/requirements.txt
+
+# Copy BusinessBot framework (the base platform)
+COPY BusinessBot/ /app/BusinessBot/
+
+# Copy realtor agent code and configuration
+COPY realtor/ /app/realtor/
+COPY config.json /app/config.json
+
+# Ensure data store directory exists (will be mounted as a volume in prod)
+RUN mkdir -p /app/realtor/data/store
+
+EXPOSE 18080
+
+# ---------------------------------------------------------------------------
+# Stage 2: Node frontend build
+# ---------------------------------------------------------------------------
+FROM node:20-alpine AS frontend
+
+LABEL stage="frontend"
+
+WORKDIR /app/dashboard
+
+# Copy package manifests first for layer caching
+COPY dashboard/package*.json ./
+
+# Install dependencies (npm ci is more reliable in CI/CD, falls back to install)
+RUN if [ -f package-lock.json ]; then npm ci --omit=dev; else npm install --omit=dev; fi
+
+# Copy the rest of the dashboard source
+COPY dashboard/ ./
+
+# Build the frontend (if a build script exists; otherwise skip gracefully)
+RUN if grep -q '"build"' package.json 2>/dev/null; then npm run build; fi
+
+EXPOSE 3000
+
+# ---------------------------------------------------------------------------
+# Stage 3: Combined runtime
+# ---------------------------------------------------------------------------
+FROM python:3.11-slim AS runtime
+
+LABEL maintainer="Realtor AI Agent Team"
+LABEL description="Real Estate AI Agent - combined backend + frontend runtime"
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    NODE_ENV=production \
+    # Default ports (can be overridden via .env / docker-compose)
+    WEB_PORT=18080 \
+    DASHBOARD_PORT=3000
+
+WORKDIR /app
+
+# Install Node.js 20.x runtime (needed to serve the dashboard)
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends curl gnupg && \
+    curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && \
+    apt-get install -y --no-install-recommends nodejs && \
+    rm -rf /var/lib/apt/lists/*
+
+# Copy Python environment and source from backend stage
+COPY --from=backend /usr/local/lib/python3.11/site-packages /usr/local/lib/python3.11/site-packages
+COPY --from=backend /usr/local/bin /usr/local/bin
+COPY --from=backend /app /app
+
+# Copy built frontend from frontend stage
+COPY --from=frontend /app/dashboard /app/dashboard
+
+# Create a non-root user for security
+RUN groupadd --gid 1000 appuser && \
+    useradd --uid 1000 --gid appuser --shell /bin/bash --create-home appuser && \
+    chown -R appuser:appuser /app
+
+# Copy the entrypoint script
+COPY docker/entrypoint.sh /app/entrypoint.sh
+RUN chmod +x /app/entrypoint.sh
+
+USER appuser
+
+EXPOSE 18080 3000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+    CMD curl -f http://localhost:18080/health || exit 1
+
+ENTRYPOINT ["/app/entrypoint.sh"]
